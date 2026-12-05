@@ -1,0 +1,25 @@
+class UnifiCli < Formula
+  desc "CLI for UniFi Network controllers with firewall management"
+  homepage "https://github.com/rmu-dev/homebrew-tap"
+  url "https://github.com/rmu-dev/homebrew-tap/releases/download/@TAG@/unifi-cli-macos-arm64.tar.gz"
+  version "@VERSION@"
+  sha256 "@SHA256@"
+  license "MIT"
+  revision @REVISION@
+
+  depends_on :macos
+  depends_on arch: :arm64
+
+  def install
+    bin.install "unifi", "unifi-cli"
+    prefix.install "LICENSE"
+    generate_completions_from_executable(bin/"unifi", "completions")
+  end
+
+  test do
+    %w[unifi unifi-cli].each do |command|
+      assert_match version.to_s, shell_output("#{bin}/#{command} --version")
+      system "#{bin}/#{command}", "firewall", "--help"
+    end
+  end
+end
