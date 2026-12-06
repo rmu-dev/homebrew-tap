@@ -10,6 +10,7 @@ permissions:
 
 concurrency:
   group: publish-unifi-cli
+  queue: max
 
 jobs:
   publish:
