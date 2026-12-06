@@ -1,11 +1,11 @@
 class UnifiCli < Formula
   desc "CLI for UniFi Network controllers with firewall management"
   homepage "https://github.com/rmu-dev/homebrew-tap"
-  url "https://github.com/rmu-dev/homebrew-tap/releases/download/unifi-cli-v0.5.1-r3/unifi-cli-macos-arm64.tar.gz"
+  url "https://github.com/rmu-dev/homebrew-tap/releases/download/unifi-cli-v0.5.1-r4/unifi-cli-macos-arm64.tar.gz"
   version "0.5.1"
-  sha256 "da426ea77fd594b65b9c588e80b8f0f5a4e649b204a9ea5bc5f3cd25af5ff698"
+  sha256 "238acb91a8b63c50eb3835547def21081e747c0130ebba94586cf296295a1021"
   license "MIT"
-  revision 3
+  revision 4
 
   depends_on :macos
   depends_on arch: :arm64
